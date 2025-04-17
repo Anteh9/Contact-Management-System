@@ -7,4 +7,7 @@ export default defineConfig({
   build: {
     outDir: 'dist', // Ensure the build output is directed to the dist folder
   },
+  server: {
+    port: 10000, // Specify the port Render expects
+  },
 })
