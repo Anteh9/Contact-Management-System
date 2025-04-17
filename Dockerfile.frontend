@@ -1,18 +1,16 @@
-# Frontend Dockerfile
-FROM node:20
+# Dockerfile.frontend
+
+# Stage 1: Build the app
+FROM node:20 as builder
 
 WORKDIR /app
-
-COPY package*.json ./
+COPY contact_management_System_Frontend/package*.json ./
 RUN npm install
-
-COPY . .
-
+COPY contact_management_System_Frontend ./
 RUN npm run build
 
-# Use nginx to serve the build
+# Stage 2: Serve with Nginx
 FROM nginx:alpine
-COPY --from=0 /app/dist /usr/share/nginx/html
-
+COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
