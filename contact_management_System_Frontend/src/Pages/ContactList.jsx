@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import "./styles/ContactList.css";
-import apiUrl from "../apiURL";
+
 
 export default function ContactList() {
   const [contacts, setContacts] = useState([]);
@@ -12,7 +12,7 @@ export default function ContactList() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    fetch('https://backend-contact-management-system-10gj.onrender.com/contacts')
+    fetch('http://localhost:5000/contacts')
       .then((res) => res.json())
       .then((data) => setContacts(data))
       .catch((err) => console.error('Error fetching contacts:', err));
@@ -26,7 +26,7 @@ export default function ContactList() {
     setIsDeleting(true);
     try {
       setLoading(true);
-      await fetch('https://backend-contact-management-system-10gj.onrender.com/contacts/${id}', {
+      await fetch(`http://localhost:5000/contacts/${id}`, {
         method: 'DELETE',
       });
 
