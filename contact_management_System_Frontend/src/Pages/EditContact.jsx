@@ -15,7 +15,7 @@ export default function EditContact() {
   useEffect(() => {
     const fetchContact = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/contacts/${id}`);
+        const res = await fetch(`https://backend-604w.onrender.com/contacts/${id}`);
         if (!res.ok) throw new Error('Failed to fetch contact');
         const data = await res.json();
         setOriginalContact(data);
@@ -42,7 +42,7 @@ export default function EditContact() {
     setError(null);
 
     try {
-      const res = await fetch(`http://localhost:5000/contacts/${id}`, {
+      const res = await fetch(`https://backend-604w.onrender.com/contacts/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

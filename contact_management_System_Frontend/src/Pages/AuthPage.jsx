@@ -22,8 +22,8 @@ const AuthPage = ({ onLogin }) => {
     e.preventDefault();
 
     const endpoint = isSignUp
-      ? 'http://localhost:5000/signup'
-      : 'http://localhost:5000/signin';
+      ? 'https://backend-604w.onrender.com/signup'
+      : 'https://backend-604w.onrender.com/signin';
 
     const payload = isSignUp
       ? formData
