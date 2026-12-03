@@ -1,8 +1,8 @@
-# 📇 Contact Management System
+# Contact Management System
 
 A full stack web application for managing contacts securely. This system allows users to sign up, log in, and perform CRUD operations on their personal contact data.
 
-## 🚀 Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React.js** – Component-based UI development
@@ -22,9 +22,9 @@ A full stack web application for managing contacts securely. This system allows 
 - **Render** – Hosts the PostgreSQL database
 
 
-## 🧰 Features
+## Features
 
-### 🔐 Authentication
+### Authentication
 - Sign up and login with hashed passwords
 
 ### 📋 Contact Management
